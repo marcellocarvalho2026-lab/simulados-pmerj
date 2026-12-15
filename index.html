@@ -33,7 +33,7 @@
     }
     .gate-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       background: var(--surface);
       border: 1px solid #3b82f6;
       border-radius: 18px;
@@ -70,8 +70,30 @@
       gap: 8px;
       font-size: 12px;
       color: #cbd5e1;
-      margin: 12px 0 16px;
+      margin: 12px 0 10px;
+      line-height: 1.45;
     }
+    .privacy-mini {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+    .privacy-mini button {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      padding: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
     .btn-enter {
       width: 100%;
       background: var(--primary);
@@ -114,6 +136,13 @@
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand h1 { margin: 0; font-size: 18px; font-weight: 800; }
     .brand p { margin: 2px 0 0; font-size: 12px; color: #cbd5e1; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .timer-box {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid #3b82f6;
@@ -126,6 +155,24 @@
     .timer-box.paused {
       border-color: var(--success);
       color: #6ee7b7;
+    }
+    .btn-top {
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-top:hover {
+      background: #1e293b;
+      border-color: #94a3b8;
+    }
+    .btn-top.exit-btn:hover {
+      border-color: rgba(239, 68, 68, 0.7);
+      color: #fecaca;
     }
 
     .container { max-width: 1040px; margin: 20px auto; padding: 0 18px 80px; }
@@ -142,8 +189,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
+    .panel-block { margin-bottom: 14px; }
+    .panel-block:last-child { margin-bottom: 0; }
     .panel-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
     .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-btn {
@@ -169,7 +218,15 @@
       padding: 22px;
       margin-bottom: 16px;
     }
-    .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .q-tag {
       background: rgba(37, 99, 235, 0.18);
       color: #60a5fa;
@@ -179,6 +236,15 @@
       padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
+    }
+    .q-level {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
     .q-num { font-size: 13px; color: var(--muted); font-weight: 600; }
     .q-text { font-size: 15.5px; line-height: 1.6; margin-bottom: 14px; color: #f1f5f9; }
@@ -248,6 +314,40 @@
     }
     .score-big { font-size: 30px; font-weight: 800; color: #60a5fa; }
     .sync-note { font-size: 13px; color: #cbd5e1; margin-top: 8px; line-height: 1.5; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .modal-card h2 { margin: 0 0 10px; font-size: 19px; }
+    .modal-card p { margin: 0 0 12px; font-size: 13.5px; color: #cbd5e1; line-height: 1.55; }
+    .modal-card ul { margin: 0 0 16px; padding-left: 18px; color: #cbd5e1; font-size: 13px; line-height: 1.55; }
+    .btn-close-modal {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -256,7 +356,7 @@
     <div class="gate-card">
       <span class="gate-badge">PMERJ • FGV + AOCP</span>
       <h1>Soldado PMERJ na Prática — Simulados Inéditos</h1>
-      <p>Cadastre seu nome, e-mail e WhatsApp para resolver simulados inéditos no estilo da banca com gabarito comentado detalhado e receber novos materiais.</p>
+      <p>Cadastre seu nome, e-mail e WhatsApp para resolver simulados inéditos com gabarito comentado, acompanhar seu desempenho e receber novos materiais.</p>
 
       <form id="gateForm">
         <div class="field">
@@ -273,7 +373,10 @@
         </div>
         <div class="consent-row">
           <input type="checkbox" id="cadConsent" required />
-          <label for="cadConsent">Concordo em receber simulados, gabaritos e novidades por e-mail e WhatsApp.</label>
+          <label for="cadConsent">Concordo em registrar meu desempenho nos simulados e receber simulados, gabaritos e novidades por e-mail e WhatsApp.</label>
+        </div>
+        <div class="privacy-mini">
+          Seus dados são usados para registrar seu progresso nos simulados e enviar materiais relacionados aos editais selecionados. Você pode sair do navegador a qualquer momento ou solicitar atualização/remoção dos seus dados. <button type="button" onclick="abrirPrivacidade()">Ver direitos e privacidade (LGPD)</button>
         </div>
         <button type="submit" class="btn-enter">Começar Simulado Agora</button>
       </form>
@@ -290,7 +393,11 @@
             <p id="subtituloUsuario">Acesso liberado</p>
           </div>
         </div>
-        <div class="timer-box" id="timer">Tempo: 00:00</div>
+        <div class="topbar-actions">
+          <div class="timer-box" id="timer">Tempo: 00:00</div>
+          <button type="button" class="btn-top" onclick="abrirPrivacidade()">Dados &amp; LGPD</button>
+          <button type="button" class="btn-top exit-btn" onclick="sairSessao()">Sair</button>
+        </div>
       </div>
     </header>
 
@@ -314,7 +421,18 @@
           </div>
         </div>
 
-        <div>
+        <div class="panel-block">
+          <div class="panel-label">Nível das Questões</div>
+          <div class="btn-group" id="nivelButtons">
+            <button type="button" class="chip-btn active" data-nivel="TODOS">Todos</button>
+            <button type="button" class="chip-btn" data-nivel="Iniciante">Iniciante</button>
+            <button type="button" class="chip-btn" data-nivel="Normal">Normal</button>
+            <button type="button" class="chip-btn" data-nivel="Médio">Médio</button>
+            <button type="button" class="chip-btn" data-nivel="Difícil">Difícil</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
           <div class="panel-label">Disciplina</div>
           <div class="btn-group" id="materiaButtons">
             <button type="button" class="chip-btn active" data-materia="TODAS">Todas</button>
@@ -331,7 +449,7 @@
 
       <form id="quizForm">
         <div id="questionsContainer"></div>
-        <div class="actions">
+        <div class="actions" id="quizActions">
           <button type="submit" class="btn-submit">Finalizar e Ver Gabarito Comentado</button>
           <button type="button" class="btn-reset" onclick="limparRespostas()">Limpar Respostas</button>
         </div>
@@ -343,6 +461,20 @@
         <div class="sync-note" id="syncNote"></div>
       </section>
     </main>
+  </div>
+
+  <div class="modal-backdrop" id="privacyModal" onclick="fecharPrivacidadeBackdrop(event)">
+    <div class="modal-card">
+      <h2>Privacidade e Seus Direitos (LGPD)</h2>
+      <p>Tratamos seus dados com transparência e finalidade educacional para o acompanhamento dos simulados:</p>
+      <ul>
+        <li><strong>Dados coletados:</strong> Nome, e-mail, WhatsApp, etapa/simulado realizado, acertos, aproveitamento e tempo de resolução.</li>
+        <li><strong>Finalidade:</strong> Registrar seu desempenho, montar comparativos/rankings e enviar simulados ou novidades sobre concursos.</li>
+        <li><strong>Sessão local:</strong> Ao clicar em <strong>Sair</strong>, removemos seus dados de sessão e respostas salvas deste navegador.</li>
+        <li><strong>Remoção ou correção na planilha:</strong> Para solicitar a exclusão ou atualização do seu registro na base, envie mensagem informando o e-mail cadastrado para o canal de contato do projeto.</li>
+      </ul>
+      <button type="button" class="btn-close-modal" onclick="fecharPrivacidade()">Entendi</button>
+    </div>
   </div>
 
   <script src="simulado-01.js"></script>
@@ -359,10 +491,35 @@
     let usuarioAtual = null;
     let simAtual = 1;
     let materiaAtual = "TODAS";
+    let nivelAtual = "TODOS";
     let modoAtual = "prova";
     let respostasSalvas = {};
     let segundos = 0;
     let cronometroPausado = false;
+
+    function abrirPrivacidade() {
+      document.getElementById("privacyModal").classList.add("open");
+    }
+
+    function fecharPrivacidade() {
+      document.getElementById("privacyModal").classList.remove("open");
+    }
+
+    function fecharPrivacidadeBackdrop(e) {
+      if (e.target.id === "privacyModal") fecharPrivacidade();
+    }
+
+    function sairSessao() {
+      usuarioAtual = null;
+      respostasSalvas = {};
+      segundos = 0;
+      cronometroPausado = false;
+      localStorage.removeItem(STORAGE_USER);
+      localStorage.removeItem(STORAGE_STATE);
+      document.getElementById("gateForm").reset();
+      document.getElementById("appMain").style.display = "none";
+      document.getElementById("gateOverlay").style.display = "flex";
+    }
 
     function formatarTempo(seg) {
       const m = String(Math.floor(seg / 60)).padStart(2, "0");
@@ -446,8 +603,11 @@
 
     function getFiltradas() {
       const lista = getQuestoesAtual();
-      if (materiaAtual === "TODAS") return lista;
-      return lista.filter(q => q.materia === materiaAtual);
+      return lista.filter(q => {
+        const bateMateria = materiaAtual === "TODAS" || q.materia === materiaAtual;
+        const bateNivel = nivelAtual === "TODOS" || (q.nivel || "Normal") === nivelAtual;
+        return bateMateria && bateNivel;
+      });
     }
 
     function setModo(m) {
@@ -480,17 +640,21 @@
     function renderizar() {
       const filtradas = getFiltradas();
       const container = document.getElementById("questionsContainer");
+      const actionsEl = document.getElementById("quizActions");
       container.innerHTML = "";
       document.getElementById("resultPanel").style.display = "none";
 
       if (!filtradas.length) {
-        container.innerHTML = `<div class="q-card">Este caderno ainda não foi adicionado na pasta.</div>`;
+        actionsEl.style.display = "none";
+        container.innerHTML = `<div class="q-card">Nenhuma questão encontrada para o filtro selecionado (ou este caderno ainda não foi adicionado).</div>`;
         return;
       }
 
+      actionsEl.style.display = "flex";
       const letras = ["A", "B", "C", "D", "E"];
       filtradas.forEach((q, idx) => {
         const marcada = respostasSalvas[q.id];
+        const nivelLabel = q.nivel || "Normal";
         const opHtml = q.opcoes.map((txt, i) => `
           <label class="option" id="opt-${idx}-${i}">
             <input type="radio" name="q_${q.id}" value="${i}" ${marcada === i ? "checked" : ""} onchange="onEscolher('${q.id}', ${idx}, ${i})" />
@@ -502,7 +666,10 @@
         card.className = "q-card";
         card.innerHTML = `
           <div class="q-meta">
-            <span class="q-tag">${q.materia}</span>
+            <div class="q-badges">
+              <span class="q-tag">${q.materia}</span>
+              <span class="q-level">Nível: ${nivelLabel}</span>
+            </div>
             <span class="q-num">Questão ${idx + 1}</span>
           </div>
           <div class="q-text">${q.enunciado}</div>
@@ -522,6 +689,15 @@
         document.querySelectorAll("#simuladoButtons .chip-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         simAtual = Number(btn.dataset.sim);
+        renderizar();
+      });
+    });
+
+    document.querySelectorAll("#nivelButtons .chip-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#nivelButtons .chip-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        nivelAtual = btn.dataset.nivel;
         renderizar();
       });
     });
@@ -563,9 +739,13 @@
       }));
 
       if (usuarioAtual) {
+        const etapaDetalhe = nivelAtual === "TODOS"
+          ? `SIMULADO-0${simAtual}`
+          : `SIMULADO-0${simAtual}-${nivelAtual.toUpperCase()}`;
+
         const payloadEnvio = {
           Nome: usuarioAtual.nome,
-          Etapa: `SIMULADO-0${simAtual}`,
+          Etapa: etapaDetalhe,
           Email: usuarioAtual.email,
           Telefone: usuarioAtual.telefone,
           Acertos: acertos,
