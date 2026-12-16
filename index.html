@@ -51,7 +51,32 @@
       margin-bottom: 10px;
     }
     .gate-card h1 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
-    .gate-card p { margin: 0 0 18px; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+    .gate-card p { margin: 0 0 16px; font-size: 13.5px; color: #cbd5e1; line-height: 1.5; }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .auth-tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
@@ -81,7 +106,7 @@
       font-size: 11.5px;
       color: var(--muted);
       line-height: 1.45;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .privacy-mini button {
       background: none;
@@ -92,6 +117,17 @@
       font-weight: 600;
       text-decoration: underline;
       cursor: pointer;
+    }
+    .auth-feedback {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
     }
 
     .btn-enter {
@@ -106,6 +142,15 @@
       cursor: pointer;
     }
     .btn-enter:hover { background: var(--primary-hover); }
+
+    .google-note {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
 
     #appMain { display: none; }
     .topbar {
@@ -378,9 +423,16 @@
     <div class="gate-card">
       <span class="gate-badge">PMERJ • FGV + AOCP</span>
       <h1>Soldado PMERJ na Prática — Simulados Inéditos</h1>
-      <p>Cadastre seu nome, e-mail e WhatsApp para resolver simulados inéditos com gabarito comentado, acompanhar seu desempenho e receber novos materiais.</p>
+      <p>Crie sua conta com senha ou entre com seu e-mail e senha cadastrados para resolver simulados inéditos, acompanhar seu desempenho e acessar novos materiais.</p>
 
-      <form id="gateForm">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabCadastro" onclick="setAuthTab('cadastro')">Criar Conta</button>
+        <button type="button" class="auth-tab" id="tabLogin" onclick="setAuthTab('login')">Já Tenho Conta (Entrar)</button>
+      </div>
+
+      <div class="auth-feedback" id="authFeedback"></div>
+
+      <form id="registerForm">
         <div class="field">
           <label for="cadNome">Nome *</label>
           <input type="text" id="cadNome" required minlength="2" placeholder="Seu nome" />
@@ -393,15 +445,35 @@
           <label for="cadTelefone">Telefone / WhatsApp *</label>
           <input type="tel" id="cadTelefone" required minlength="10" placeholder="(21) 99999-9999" />
         </div>
+        <div class="field">
+          <label for="cadSenha">Crie uma Senha *</label>
+          <input type="password" id="cadSenha" required minlength="6" placeholder="Mínimo de 6 caracteres" />
+        </div>
         <div class="consent-row">
           <input type="checkbox" id="cadConsent" required />
           <label for="cadConsent">Concordo em registrar meu desempenho nos simulados e receber simulados, gabaritos e novidades por e-mail e WhatsApp.</label>
         </div>
         <div class="privacy-mini">
-          Seus dados são usados para registrar seu progresso nos simulados e enviar materiais relacionados aos editais selecionados. Você pode sair do navegador a qualquer momento ou solicitar atualização/remoção dos seus dados. <button type="button" onclick="abrirPrivacidade()">Ver direitos e privacidade (LGPD)</button>
+          Seus dados são usados para registrar seu progresso nos simulados e enviar materiais relacionados aos editais selecionados. Você pode sair a qualquer momento ou solicitar atualização/remoção dos seus dados. <button type="button" onclick="abrirPrivacidade()">Ver direitos e privacidade (LGPD)</button>
         </div>
-        <button type="submit" class="btn-enter">Começar Simulado Agora</button>
+        <button type="submit" class="btn-enter">Cadastrar e Começar Agora</button>
       </form>
+
+      <form id="loginForm" style="display: none;">
+        <div class="field">
+          <label for="loginEmail">E-mail cadastrado *</label>
+          <input type="email" id="loginEmail" required placeholder="seuemail@exemplo.com" />
+        </div>
+        <div class="field">
+          <label for="loginSenha">Sua Senha *</label>
+          <input type="password" id="loginSenha" required minlength="4" placeholder="Digite sua senha" />
+        </div>
+        <button type="submit" class="btn-enter">Entrar na Plataforma</button>
+      </form>
+
+      <div class="google-note">
+        <strong>Acesso com conta Google:</strong> Pode ser integrado via Google Cloud / Google Identity Services quando o domínio do projeto estiver configurado com o Client ID oficial.
+      </div>
     </div>
   </section>
 
@@ -494,9 +566,9 @@
       <h2>Privacidade e Seus Direitos (LGPD)</h2>
       <p>Tratamos seus dados com transparência e finalidade educacional para o acompanhamento dos simulados:</p>
       <ul>
-        <li><strong>Dados coletados:</strong> Nome, e-mail, WhatsApp, etapa/simulado realizado, acertos, aproveitamento e tempo de resolução.</li>
-        <li><strong>Finalidade:</strong> Registrar seu desempenho, montar comparativos/rankings e enviar simulados ou novidades sobre concursos.</li>
-        <li><strong>Sessão local:</strong> Ao clicar em <strong>Sair</strong>, removemos seus dados de sessão e respostas salvas deste navegador.</li>
+        <li><strong>Dados coletados:</strong> Nome, e-mail, WhatsApp, senha de acesso, etapa/simulado realizado, acertos, aproveitamento e tempo de resolução.</li>
+        <li><strong>Finalidade:</strong> Permitir seu acesso, registrar seu desempenho, montar comparativos/rankings e enviar simulados ou novidades sobre concursos.</li>
+        <li><strong>Sessão local:</strong> Ao clicar em <strong>Sair</strong>, encerramos sua sessão ativa neste navegador mantendo sua conta cadastrada para próximo login.</li>
         <li><strong>Remoção ou correção na planilha:</strong> Para solicitar a exclusão ou atualização do seu registro na base, envie mensagem informando o e-mail cadastrado para o canal de contato do projeto.</li>
       </ul>
       <button type="button" class="btn-close-modal" onclick="fecharPrivacidade()">Entendi</button>
@@ -511,6 +583,7 @@
     const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyGnE8RYkaWxkqUiBZPigT3HbtyZvFJTrxuAW_5yhrXhBQp9NKtr1sbbBPsXtvvgLb-LQ/exec";
 
     const STORAGE_USER = "fgv_sim_user_v1";
+    const STORAGE_ACCOUNTS = "fgv_sim_accounts_v1";
     const STORAGE_STATE = "fgv_sim_state_v1";
     const STORAGE_HISTORY = "fgv_sim_history_v1";
 
@@ -522,6 +595,37 @@
     let respostasSalvas = {};
     let segundos = 0;
     let cronometroPausado = false;
+
+    function mostrarFeedbackAuth(msg) {
+      const el = document.getElementById("authFeedback");
+      el.textContent = msg;
+      el.style.display = msg ? "block" : "none";
+    }
+
+    function setAuthTab(tab) {
+      const isCadastro = tab === "cadastro";
+      document.getElementById("tabCadastro").classList.toggle("active", isCadastro);
+      document.getElementById("tabLogin").classList.toggle("active", !isCadastro);
+      document.getElementById("registerForm").style.display = isCadastro ? "block" : "none";
+      document.getElementById("loginForm").style.display = isCadastro ? "none" : "block";
+      mostrarFeedbackAuth("");
+    }
+
+    function obterContasSalvas() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function salvarContaLocal(conta) {
+      const contas = obterContasSalvas();
+      const idx = contas.findIndex(c => c.email.toLowerCase() === conta.email.toLowerCase());
+      if (idx >= 0) contas[idx] = conta;
+      else contas.push(conta);
+      localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(contas));
+    }
 
     function abrirPrivacidade() {
       document.getElementById("privacyModal").classList.add("open");
@@ -537,14 +641,11 @@
 
     function sairSessao() {
       usuarioAtual = null;
-      respostasSalvas = {};
-      segundos = 0;
-      cronometroPausado = false;
       localStorage.removeItem(STORAGE_USER);
-      localStorage.removeItem(STORAGE_STATE);
-      document.getElementById("gateForm").reset();
+      document.getElementById("loginForm").reset();
       document.getElementById("appMain").style.display = "none";
       document.getElementById("gateOverlay").style.display = "flex";
+      setAuthTab("login");
     }
 
     function registrarHistoricoLocal(registro) {
@@ -603,6 +704,7 @@
 
     function liberarPlataforma(user) {
       usuarioAtual = user;
+      mostrarFeedbackAuth("");
       document.getElementById("gateOverlay").style.display = "none";
       document.getElementById("appMain").style.display = "block";
       document.getElementById("subtituloUsuario").textContent = `Aluno: ${user.nome}`;
@@ -611,27 +713,65 @@
       renderizar();
     }
 
-    document.getElementById("gateForm").addEventListener("submit", async function(e) {
+    document.getElementById("registerForm").addEventListener("submit", async function(e) {
       e.preventDefault();
       const nome = document.getElementById("cadNome").value.trim();
       const email = document.getElementById("cadEmail").value.trim();
       const telefone = document.getElementById("cadTelefone").value.trim();
+      const senha = document.getElementById("cadSenha").value;
 
-      const userObj = { nome, email, telefone };
-      localStorage.setItem(STORAGE_USER, JSON.stringify(userObj));
+      if (senha.length < 6) {
+        mostrarFeedbackAuth("Crie uma senha com pelo menos 6 caracteres.");
+        return;
+      }
+
+      const contaObj = { nome, email, telefone, senha };
+      salvarContaLocal(contaObj);
+      localStorage.setItem(STORAGE_USER, JSON.stringify({ nome, email, telefone }));
 
       await enviarParaPlanilha({
         Nome: nome,
         Etapa: "CADASTRO",
         Email: email,
         Telefone: telefone,
+        Senha: senha,
         Acertos: 0,
         Total: 0,
         AproveitamentoPct: 0,
         TempoSeg: 0
       });
 
-      liberarPlataforma(userObj);
+      liberarPlataforma({ nome, email, telefone });
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const senha = document.getElementById("loginSenha").value;
+
+      const contas = obterContasSalvas();
+      const encontrada = contas.find(c => c.email.toLowerCase() === email.toLowerCase());
+
+      if (!encontrada || encontrada.senha !== senha) {
+        mostrarFeedbackAuth("E-mail ou senha inválidos neste navegador. Caso tenha trocado de aparelho ou limpo os dados, cadastre-se novamente na aba Criar Conta.");
+        return;
+      }
+
+      const sessao = { nome: encontrada.nome, email: encontrada.email, telefone: encontrada.telefone };
+      localStorage.setItem(STORAGE_USER, JSON.stringify(sessao));
+
+      await enviarParaPlanilha({
+        Nome: encontrada.nome,
+        Etapa: "LOGIN",
+        Email: encontrada.email,
+        Telefone: encontrada.telefone,
+        Acertos: 0,
+        Total: 0,
+        AproveitamentoPct: 0,
+        TempoSeg: 0
+      });
+
+      liberarPlataforma(sessao);
     });
 
     setInterval(() => {
